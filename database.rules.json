@@ -1,11 +1,22 @@
 {
-  "rules": {
-    ".read": "false",
-    ".write": "false",
-
-    "halloffame": {
-      ".read": "true",
-      ".write": "true"
+    "rules": {
+        ".read": false,
+        ".write": false,
+        "halloffame": {
+            ".read": true,
+            "$entryId": {
+                ".write": "!data.exists() && newData.exists()",
+                ".validate": "newData.hasChildren(['name', 'createdAt'])",
+                "name": {
+                    ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 50"
+                },
+                "createdAt": {
+                    ".validate": "newData.isNumber() && newData.val() == now"
+                },
+                "$other": {
+                    ".validate": false
+                }
+            }
+        }
     }
-  }
 }
